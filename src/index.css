@@ -1,0 +1,81 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Poppins:wght@300;400;500;600&display=swap');
+
+:root {
+  --color-ivory: #F9F6EF;
+  --color-forest: #304638;
+  --color-sage: #A6B49A;
+  --color-blush: #E7BBC4;
+  --color-gold: #B69A70;
+
+  --font-heading: 'Cormorant Garamond', Georgia, serif;
+  --font-body: 'Poppins', sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--color-ivory);
+  color: var(--color-forest);
+  font-family: var(--font-body);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+.product-loading-screen {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 30px;
+  background: #f9f6ef;
+  color: #304638;
+}
+
+.product-loading-screen h1 {
+  font-family: Georgia, serif;
+  font-size: clamp(32px, 5vw, 55px);
+  font-weight: 400;
+  margin-bottom: 16px;
+}
+
+.product-loading-screen p {
+  color: #657365;
+  line-height: 1.7;
+}
+
+.product-loading-screen button {
+  margin-top: 25px;
+  padding: 12px 28px;
+  background: #304638;
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.product-loading-screen button:hover {
+  background: #526b58;
+}

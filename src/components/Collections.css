@@ -1,0 +1,159 @@
+
+.collections {
+  background: #f7f4eb;
+  padding: 100px 7%;
+  scroll-margin-top: 100px;
+}
+
+.collections-heading {
+  text-align: center;
+  margin-bottom: 55px;
+}
+
+.collections-label {
+  color: #a58d65;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 4px;
+}
+
+.collections-heading h2 {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(36px, 5vw, 64px);
+  font-weight: 500;
+  color: #304638;
+  margin: 16px 0;
+  line-height: 1.1;
+}
+
+.collections-heading h2 em {
+  color: #b47d8c;
+  font-weight: 400;
+}
+
+.collections-heading p {
+  color: #687267;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.collections-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 28px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.collection-card {
+  text-align: center;
+}
+
+.collection-image {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  border-radius: 150px 150px 8px 8px;
+  background: #e9e4d9;
+}
+
+.collection-image img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.7s ease;
+}
+
+.collection-card:hover img {
+  transform: scale(1.07);
+}
+
+.collection-arrow {
+  position: absolute;
+  bottom: 16px;
+  right: 16px;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: #f7f4eb;
+  color: #304638;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: 0.3s ease;
+}
+
+.collection-card:hover .collection-arrow {
+  background: #304638;
+  color: white;
+}
+
+.collection-info {
+  padding: 22px 5px;
+}
+
+.collection-info h3 {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 32px;
+  font-weight: 500;
+  color: #304638;
+  margin: 0 0 8px;
+}
+
+.collection-info p {
+  color: #687267;
+  font-size: 13px;
+  margin: 0;
+}
+
+/* Tablet View */
+
+@media (max-width: 1024px) {
+  .collections-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .collections {
+    padding: 75px 6%;
+  }
+}
+
+/* Mobile View */
+
+@media (max-width: 600px) {
+  .collections {
+    padding: 60px 5%;
+  }
+
+  .collections-grid {
+    gap: 16px;
+  }
+
+  .collections-heading {
+    margin-bottom: 30px;
+  }
+
+  .collection-info h3 {
+    font-size: 25px;
+  }
+
+  .collection-info p {
+    font-size: 11px;
+  }
+
+  .collection-arrow {
+    width: 32px;
+    height: 32px;
+    right: 10px;
+    bottom: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .collection-image img,
+  .collection-arrow {
+    transition: none;
+  }
+}
