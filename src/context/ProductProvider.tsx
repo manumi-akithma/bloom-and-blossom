@@ -1,66 +1,89 @@
 import { useEffect, useState } from "react";
 import type { ReactNode } from "react";
+
 import { ProductContext } from "./ProductContext";
 import type { Product } from "./ProductContext";
 
-const API_URL =
-  import.meta.env.VITE_API_URL ||
-  "http://127.0.0.1:5000/api";
+const API_URL = "/api";
 
 function ProductProvider({
   children,
 }: {
   children: ReactNode;
 }) {
+
   const [products, setProducts] =
     useState<Product[]>([]);
 
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] =
+    useState(true);
 
-  const [error, setError] = useState("");
+  const [error, setError] =
+    useState("");
 
   useEffect(() => {
+
     const controller = new AbortController();
 
     async function fetchProducts() {
+
       try {
+
         const response = await fetch(
           `${API_URL}/products`,
-          { signal: controller.signal }
+          {
+            signal: controller.signal,
+          }
         );
 
         if (!response.ok) {
-          throw new Error("Failed to load products");
+          throw new Error(
+            "Failed to load products"
+          );
         }
 
-        const data: Product[] = await response.json();
+        const data: Product[] =
+          await response.json();
 
         if (!Array.isArray(data)) {
-          throw new Error("Invalid product data");
+          throw new Error(
+            "Invalid product data"
+          );
         }
 
         setProducts(data);
+
       } catch {
+
         if (!controller.signal.aborted) {
+
           setError(
             "Unable to load our flower collection."
           );
+
         }
+
       } finally {
+
         if (!controller.signal.aborted) {
           setLoading(false);
         }
+
       }
+
     }
 
     void fetchProducts();
 
     return () => controller.abort();
+
   }, []);
 
   if (loading || error) {
+
     return (
       <div className="product-loading-screen">
+
         <h1>Bloom &amp; Blossom</h1>
 
         <p>
@@ -70,15 +93,21 @@ function ProductProvider({
         </p>
 
         {error && (
+
           <button
             type="button"
-            onClick={() => window.location.reload()}
+            onClick={() =>
+              window.location.reload()
+            }
           >
             Try Again
           </button>
+
         )}
+
       </div>
     );
+
   }
 
   return (
@@ -86,6 +115,7 @@ function ProductProvider({
       {children}
     </ProductContext.Provider>
   );
+
 }
 
 export default ProductProvider;
